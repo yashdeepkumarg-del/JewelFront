@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    @apply bg-ivory text-slate-900 antialiased;
+  }
+
+  * {
+    @apply border-stone-200;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-stone-200/80 bg-white shadow-card;
+  }
+
+  .card-muted {
+    @apply rounded-2xl border border-stone-200/70 bg-stone-50/70;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-gold-400 to-gold-600 px-4 py-2 text-sm font-medium text-white shadow-gold transition hover:from-gold-500 hover:to-gold-700 active:scale-[0.99] disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-obsidian-800 px-4 py-2 text-sm font-medium text-white transition hover:bg-obsidian-700 active:scale-[0.99] disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 transition hover:border-stone-300 hover:bg-stone-50 active:scale-[0.99] disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-gold-400 focus:outline-none focus:ring-4 focus:ring-gold-100;
+  }
+
+  .label-xs {
+    @apply mb-1.5 block text-xs font-medium text-slate-600;
+  }
+
+  .modal-backdrop {
+    @apply fixed inset-0 z-50 flex items-center justify-center bg-obsidian-900/55 p-4 backdrop-blur-sm;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

@@ -12,13 +12,6 @@ interface LoginResponse {
   user: AuthUser;
 }
 
-const DEMO_ACCOUNTS = [
-  { label: "App Admin", desc: "Full access", email: "admin@jewelfront.local", pass: "Admin@12345" },
-  { label: "Showroom Admin", desc: "Rates & trays", email: "showroom@jewelfront.local", pass: "Showroom@12345" },
-  { label: "Counter Cashier", desc: "POS billing", email: "cashier@jewelfront.local", pass: "Cashier@12345" },
-  { label: "Vault Operator", desc: "RFID audits", email: "vault@jewelfront.local", pass: "Vault@12345" },
-];
-
 const HIGHLIGHTS = [
   { icon: Radio, title: "Pre-Encoded UHF RFID Mapping", desc: "Instant EPC/TID binding without thermal printer lock-in" },
   { icon: TrendingUp, title: "Live Metal Rate Engine", desc: "Automatic net weight, making charges, and 3% GST calculation" },
@@ -27,8 +20,8 @@ const HIGHLIGHTS = [
 
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("admin@jewelfront.local");
-  const [password, setPassword] = useState("Admin@12345");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -129,6 +122,8 @@ export default function LoginPage() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your email address"
+                  autoComplete="email"
                   className="input-field"
                   required
                 />
@@ -139,6 +134,8 @@ export default function LoginPage() {
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter your password"
+                  autoComplete="current-password"
                   className="input-field"
                   required
                 />
@@ -153,35 +150,6 @@ export default function LoginPage() {
                 {!loading && <ArrowRight className="h-4 w-4" />}
               </button>
             </form>
-
-            <div className="mt-6 border-t border-stone-200 pt-5">
-              <div className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                Quick-Fill Dev Roles
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                {DEMO_ACCOUNTS.map((acct) => {
-                  const selected = email === acct.email;
-                  return (
-                    <button
-                      key={acct.email}
-                      type="button"
-                      onClick={() => {
-                        setEmail(acct.email);
-                        setPassword(acct.pass);
-                      }}
-                      className={`rounded-xl border px-3 py-2 text-left transition ${
-                        selected
-                          ? "border-gold-400 bg-gold-50 text-gold-700"
-                          : "border-stone-200 bg-stone-50/70 text-slate-700 hover:border-stone-300 hover:bg-stone-100"
-                      }`}
-                    >
-                      <div className="text-xs font-semibold">{acct.label}</div>
-                      <div className="text-[11px] text-slate-500">{acct.desc}</div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
           </div>
 
           {/* Android Handheld Companion Promo Link */}
